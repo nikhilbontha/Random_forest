@@ -1,0 +1,403 @@
+limitations of decision tree (why we need to move the random forest)
+  . decision tree is a very simple algorithm and it is easy to understand and interpret but it has some limitations
+  . decision tree is prone to overfitting because it can create a very complex tree that can fit the training data very well but it may not generalize well to unseen data.
+  --> it will be overfitted 
+  --> it will try to memorized the the data that why we go for random forest
+
+  Random forest:
+  . in random forest we will use multiple decision tree together.
+  . random forest is onee of the bagging techique
+  . to overcome the overfitting problem of decision tree we will use random forest because it will take the average of all the decision tree and it will give us the final output.
+  
+
+ . in the random forest we will the connect the decision tree together parallelly.
+ . the majority of the output in the decision tree will be the final output of the random forest.
+ . form the dataset it we will take the random sample and we will create the decision tree and we will repeat this process multiple times and we will get multiple decision tree and we will connect them together parallelly and we will take the majority of the output of the decision tree as the final output of the random forest.
+ 
+-->random forest classification:(Majority Voting Classifier)
+   . we will get the output from the decision tree and we will take the majority of the output of the decision tree as the final output of the random forest classification.
+   . we will connect the decision tree together parallelly and we will take
+   . the output we will be the 1 and 0 and we will take the majority of the output as the final output of the random forest classification.
+
+-->random forest regression:(Average of outputs of all models)
+    .we will get the numerical output from the decision tree and we will take the average of the output of the decision tree as the final output of the random forest regression.
+
+
+CLASSIFICATION – MAJORITY VOTING CLASSIFIER
+
+REGRESSION – Average O/P of the Models.
+
+Why should we use Random Forest instead of DT?
+
+Decision Tree
+
+Overfitting
+
+Train Acc ↑  → low Bias
+
+Test Acc ↓  → High Variance
+
+
+Generalized Model
+→ low Bias
+→ low Variance
+
+
+Random Forest
+
+→ low Bias
+→ low Variance
+
+
+
+introduction to the essemble learning :
+
+why we need to go to essemble learning 
+ .we are using the mulitiple decision tree 
+
+  . essemble learning is a technique that combines multiple machine learning models to improve the performance of the model.
+  . essemble learning is used to reduce the variance and bias of the model and to improve the accuracy of the model.
+  . essemble learning is used to overcome the limitations of a single model and to improve the generalization of the model.
+
+types of essemble learning :
+    bagging
+    bossting
+
+. in the essemble learning we have bagging and boosting techniques.
+
+. in the bagging we have random forest and in the boosting we have adaboost, gradient boost and xgboost.
+
+
+Decision Trees:
+
+{Base Learners}
+
+                    Ensemble Techniques
+                           |
+            --------------------------------
+            |                              |
+         Bagging                       Boosting
+                                         {weak learners}
+
+     1) Random Forest Classifier     1) AdaBoost
+     2) Random Forest Regressor      2) Gradient Boosting
+                                     3) XGBoost
+
+
+BOOSTING:
+.the decision trees are connected together sequentially in boosting.
+. boosting is a technique that combines multiple weak learners to create a strong learner.
+. boosting is used to reduce the bias of the model and to improve the accuracy of the model.
+types of boosting:
+ . adaboost
+ . gradient boost
+ . xgboost
+ . catboost
+
+ Model 1,2,...., N are individual models (e.g. decision tree)
+
+
+     +-----------+          +-----------+          +-----------+          +-----------+
+     |           |          |           |          |           |          |           |
+     |  Model    |          |  Model    |          |  Model    |          |  Model    |
+     |    1      |          |    2      |          |    ...    |          |     N     |
+     |           |          |           |          |           |          |           |
+     +-----------+          +-----------+          +-----------+          +-----------+
+           |                      |                      |                      |
+           | weakness             | weakness             | weakness             |
+           v                      v                      v                      v
+========================================================================================
+|                                                                                      |
+|   Weight 1          Weight 2          Weight ...               Weight N              |
+|                                                                                      |
+|                Ensemble (with all its predecessors)                                  |
+|                                                                                      |
+========================================================================================
+
+Boosting: {Sequentially connected}
+
+
+ [Input]  →  [DT1]  →  [DT2]  →  .....  →  [DT3]  →  Strong Learner
+                ↘         ↘
+             Weak Learners
+
+
+Weak Learner  →  Havent learnt much from the
+                  Training Dataset
+
+Random Forest  →  Majority Voting Classifier
+                  Average of (O/P)
+
+                     |
+                     V
+
+AdaBoost  →  Assignment weights to the weak learner
+
+adaboost machine learning algorithm:
+
+. adaboost is a boosting algorithm that combines multiple weak learners to create a strong learner.
+. adaboost is used to reduce the bias of the model and to improve the accuracy of the model.
+. adaboost works by assigning weights to the training data and to the weak learners and it
+
+M1....Mn  →  Decision Tree Stumps
+
+
+f = α1(M1) + α2(M2) + α3(M3) + .... + αn(Mn)
+
+{ α1, α2, α3 .... αn }  ⇒  weights
+
+
+                         → Classification
+                         → Regression
+
+
+Decision Stump
+
+Depth : 1
+
+
+        ________          ________          ________          ________
+       |        |--------|        |--------|        |--------|        |
+       |        |        |        |        |        |  ....  |        |
+       |________|        |________|        |________|        |________|
+          /  \              /  \              /  \              /  \
+         O    O            O    O            O    O            O    O
+           ↓
+     Weak Learner
+          ↓
+    Underfitting
+
+
+*** Adaboost Classifier Maths Indepth Intuition: ***
+
+
+Salary        Credit        Approval
+
+<=50K         B             No
+<=50K         G             Yes
+<=50K         G             Yes
+>50K          B             No
+>50K          G             Yes
+>50K          N             Yes
+<=50K         N             No
+
+
+
+1) We create Decision Tree Stump
+
+and we select the best DT stump using Entropy or G.I
+
+
+
+        Salary ≤ 50K
+
+             / \
+            /   \
+         Yes     No
+        2Y/2N   2Y/1N
+
+
+
+            Credit == G
+
+               / \
+              /   \
+            Yes    No
+         3Yes/0N   1Yes/3No
+
+H(S) = -P+ log₂ P+  -  P- log₂ P-
+
+Entropy or Gini Impurity
+
+
+2) Sum of the Total Errors And Performance of Stump
+
+
+Salary        Credit        Approval        Sample Weights
+
+<=50K         B             No              1/7
+<=50K         G             Yes             1/7
+<=50K         G             Yes             1/7
+>50K          B             No              1/7
+>50K          G             Yes             1/7
+>50K          N             Yes             1/7
+<=50K         N             No              1/7
+
+
+
+M1 or DT Stump
+
+
+              Credit == G
+
+                 / \
+                /   \
+              Yes    No
+             3Y/0N  1Yes/3No
+                        ↓
+                      Error
+
+
+
+--> Total Error=1/7
+
+--> Performance of Stump
+
+= 1/2 ln [ (1 - TE) / TE ]
+
+= 1/2 ln [ (1 - 1/7) / (1/7) ]
+
+
+Performance of stump ≈ 0.891
+
+f = α1(M1) + α2(M2) + --- αn(Mn)
+α1 = 0.896  ⇒  weight
+
+3) Update the weights for correctly and Incorrectly classified points
+
+
+Salary        Credit        Approval        Sample Weights        Update wts
+
+<=50K         B             No              1/7 ↓                 0.058
+<=50K         G             Yes             1/7 ↓                 0.058
+<=50K         G             Yes             1/7 ↓                 0.058
+>50K          B             No              1/7 ↓                 0.058
+>50K          G             Yes             1/7 ↓                 0.058
+>50K          N             Yes             1/7 ↑                 0.349
+<=50K         N             No              1/7 ↓                 0.058
+
+
+
+For correct classified points
+
+= weight * e^(-Performance of stump)
+
+= 1/7 * e^(-0.896)
+
+= 0.058
+
+
+
+For Incorrect classified points
+
+= weight * e^(Performance of stump)
+
+= 1/7 * e^(0.896)
+
+= 0.349
+
+4) Normalized Weights Computation And Assigning Bins
+
+
+Salary        Credit        Approval        Update wts        Normalized Weights   Bins Assignment
+
+<=50K         B             No              0.058             0.08                    0    - 0.08
+<=50K         G             Yes             0.058             0.08                    0.08 - 0.16
+<=50K         G             Yes             0.058             0.08                    0.16 - 0.24
+>50K          B             No              0.058             0.08                    0.24 - 0.32
+>50K          G             Yes             0.058             0.08                    0.32 - 0.40
+>50K          N             Yes             0.349             0.50                    0.40 - 0.90  x (wrongly classified point)
+<=50K         N             No              0.058             0.08                    0.90 - 1.4
+                                        _______________  _____________
+Total =                                     0.697             ≈ 1
+
+
+5) Select data points to send to Next Stump
+
+                                                                         1) Initiate process selecting random value between 0 and 1
+Salary        Credit        Approval        Bins Assignment          ||     S            Credit        Approval        Random
+                                                                     ||
+<=50K         B             No              0    - 0.08              ||     >50K         N             Yes            0.501
+<=50K         G             Yes             0.08 - 0.16              ||     <=50K        G             Yes            0.10
+<=50K         G             Yes             0.16 - 0.24              ||     >50K         N             Yes            0.60
+>50K          B             No              0.24 - 0.32              ||     >50K         N             Yes            0.75
+>50K          G             Yes             0.32 - 0.40              ||     <=50K        G             Yes            0.24
+>50K          N             Yes             0.40 - 0.90              ||     >50K         B             No             0.32
+<=50K         N             No              0.90 - 0.58              ||     >50K         N             Yes            0.87
+
+
+
+
+6) These records will be sent to Next DT Stump
+
+
+S            Credit        Approval        Sample Weight
+
+>50K         N             Yes            1/6
+<=50K        G             Yes            1/6
+>50K         N             Yes            1/6
+>50K         N             Yes            1/6
+<=50K        G             Yes            1/6
+>50K         B             No             1/6
+>50K         N             Yes            1/6
+
+
+
+TE
+
+Performance Stump  ⇒  0.65
+
+
+
+f = α1(M1) + α2(M2)
+
+
+α1 = 0.896
+
+α2 = 0.65
+
+
+7) Final Prediction
+
+
+Test data   (<=50K, G)
+
+
+
+Test data  →  [DTS1]  →  [DTS2]  →  [DTS3]  →  .....  →  [DTSN]
+
+                  ↓           ↓           ↓                 ↓
+
+                 Yes         No          Yes               No
+
+
+               α1 = 0.896   α2 = 0.650   α3 = 0.24       αn = -0.30
+
+
+
+f = α1(M1) + α2(M2) + α3(M3) + --- α4(M4)
+
+
+= 0.896(Yes) + (0.650)(No) + 0.24(Yes) - 0.30(No)
+
+
+
+= 1.136 (Yes) + 0.350 (No)
+
+
+
+Performance of say (Yes) = 1.136
+
+Performance of say (No)  = 0.350
+
+
+
+⇒ O/P : Yes
+
+
+
+
+
+
+
+
+
+
+
+in bagging we are going to learn random forest
+
+in boosting we are going to learn adaboost ,gradient boost,xgboost
+
+what is stacking or ot
+
+

@@ -1,0 +1,495 @@
+# ENSEMBLE LEARNING
+
+## Why do we need Ensemble Learning?
+- We use multiple Decision Trees together.
+- Ensemble Learning combines multiple Machine Learning models to improve performance.
+- It helps to:
+  - Reduce Variance
+  - Reduce Bias
+  - Improve Accuracy
+  - Improve Generalization
+
+---
+
+# Types of Ensemble Learning
+
+```text
+                    Ensemble Techniques
+                           |
+            --------------------------------
+            |                              |
+         Bagging                       Boosting
+```
+
+---
+
+# Decision Tree Limitations
+
+- Decision Tree is simple and easy to understand.
+- But it has one major problem:
+
+## Overfitting
+- It memorizes training data.
+- Performs very well on training data.
+- Does not generalize well on unseen data.
+
+### Effects:
+```text
+Train Accuracy ↑  → Low Bias
+Test Accuracy ↓   → High Variance
+```
+
+---
+
+# Random Forest
+
+- Random Forest uses multiple Decision Trees together.
+- It is a Bagging Technique.
+- Decision Trees are connected parallelly.
+- Final output is obtained by:
+  - Majority Voting (Classification)
+  - Averaging (Regression)
+
+---
+
+# Random Forest Classification
+
+## Majority Voting Classifier
+- Output from all trees is collected.
+- Majority output becomes final prediction.
+
+Example:
+```text
+0, 1, 1, 1, 0
+
+Final Output = 1
+```
+
+---
+
+# Random Forest Regression
+
+## Average of Outputs
+- Numerical outputs are collected.
+- Average becomes final output.
+
+---
+
+# Random Forest vs Decision Tree
+
+| Decision Tree | Random Forest |
+|---|---|
+| Overfitting | Reduced Overfitting |
+| High Variance | Low Variance |
+| Low Bias | Low Bias |
+| Single Tree | Multiple Trees |
+| Poor Generalization | Better Generalization |
+
+---
+
+# Random Forest Diagram
+
+```text
+Model 1,2,...., N are individual models (e.g. decision tree)
+
+
+     +-----------+          +-----------+          +-----------+          +-----------+
+     |           |          |           |          |           |          |           |
+     |  Model    |          |  Model    |          |  Model    |          |  Model    |
+     |    1      |          |    2      |          |    ...    |          |     N     |
+     |           |          |           |          |           |          |           |
+     +-----------+          +-----------+          +-----------+          +-----------+
+           |                      |                      |                      |
+           | weakness             | weakness             | weakness             |
+           v                      v                      v                      v
+========================================================================================
+|                                                                                      |
+|   Weight 1          Weight 2          Weight ...               Weight N              |
+|                                                                                      |
+|                Ensemble (with all its predecessors)                                  |
+|                                                                                      |
+========================================================================================
+```
+
+---
+
+# BOOSTING
+
+- In Boosting, Decision Trees are connected Sequentially.
+- Multiple Weak Learners combine to form a Strong Learner.
+
+---
+
+# Boosting Diagram
+
+```text
+Boosting {Sequentially connected}
+
+
+ [Input]  →  [DT1]  →  [DT2]  →  .....  →  [DT3]  →  Strong Learner
+                ↘         ↘
+             Weak Learners
+```
+
+---
+
+# Weak Learner
+- Has not learned much from the dataset.
+- Usually causes Underfitting.
+
+---
+
+# Types of Boosting
+1. AdaBoost
+2. Gradient Boosting
+3. XGBoost
+4. CatBoost
+
+---
+
+# AdaBoost
+
+- AdaBoost is a Boosting Algorithm.
+- Combines multiple Weak Learners.
+- Assigns weights to:
+  - Weak Learners
+  - Training Data
+
+---
+
+# AdaBoost Formula
+
+```text
+f = α1(M1) + α2(M2) + α3(M3) + .... + αn(Mn)
+```
+
+Where:
+```text
+α1, α2, α3 .... αn  ⇒ weights
+```
+
+Used for:
+- Classification
+- Regression
+
+---
+
+# Decision Stump
+
+- A Decision Tree with:
+
+```text
+Depth = 1
+```
+
+Diagram:
+
+```text
+        ________          ________          ________          ________
+       |        |--------|        |--------|        |--------|        |
+       |        |        |        |        |        |  ....  |        |
+       |________|        |________|        |________|        |________|
+          /  \              /  \              /  \              /  \
+         O    O            O    O            O    O            O    O
+```
+
+---
+
+# Weak Learner
+
+```text
+Weak Learner
+      ↓
+Underfitting
+```
+
+---
+
+# AdaBoost Classifier Maths - In Depth Intuition
+
+## Dataset
+
+```text
+Salary        Credit        Approval
+
+<=50K         B             No
+<=50K         G             Yes
+<=50K         G             Yes
+>50K          B             No
+>50K          G             Yes
+>50K          N             Yes
+<=50K         N             No
+```
+
+---
+
+# Step 1: Create Decision Tree Stump
+
+We select best stump using:
+- Entropy
+- Gini Impurity
+
+---
+
+## Possible Stumps
+
+```text
+        Salary ≤ 50K
+
+             / \
+            /   \
+         Yes     No
+        2Y/2N   2Y/1N
+```
+
+```text
+            Credit == G
+
+               / \
+              /   \
+            Yes    No
+         3Yes/0N   1Yes/3No
+```
+
+---
+
+# Entropy Formula
+
+```text
+H(S) = -P+ log₂ P+  -  P- log₂ P-
+```
+
+---
+
+# Step 2: Total Error and Performance
+
+## Sample Weights
+
+```text
+All Sample Weights = 1/7
+```
+
+---
+
+## Selected Stump
+
+```text
+              Credit == G
+
+                 / \
+                /   \
+              Yes    No
+             3Y/0N  1Yes/3No
+                        ↓
+                      Error
+```
+
+---
+
+## Total Error
+
+```text
+TE = 1/7
+```
+
+---
+
+# Performance of Stump
+
+```text
+1/2 ln [ (1 - TE) / TE ]
+```
+
+```text
+Performance of stump ≈ 0.891
+```
+
+---
+
+# Step 3: Update Weights
+
+## Correctly Classified Points
+
+```text
+weight × e^(-Performance of stump)
+```
+
+```text
+1/7 × e^(-0.896) = 0.058
+```
+
+---
+
+## Incorrectly Classified Points
+
+```text
+weight × e^(Performance of stump)
+```
+
+```text
+1/7 × e^(0.896) = 0.349
+```
+
+---
+
+# Update the weights for correctly and Incorrectly classified points
+
+```text
+Salary        Credit        Approval        Sample Weights        Update wts
+
+<=50K         B             No              1/7 ↓                 0.058
+<=50K         G             Yes             1/7 ↓                 0.058
+<=50K         G             Yes             1/7 ↓                 0.058
+>50K          B             No              1/7 ↓                 0.058
+>50K          G             Yes             1/7 ↓                 0.058
+>50K          N             Yes             1/7 ↑                 0.349
+<=50K         N             No              1/7 ↓                 0.058
+```
+
+---
+
+# Step 4: Normalize Weights
+
+| Update Weight | Normalized Weight |
+|---|---|
+| 0.058 | 0.08 |
+| 0.349 | 0.50 |
+
+---
+
+# Assign Bins
+
+```text
+0    - 0.08
+0.08 - 0.16
+0.16 - 0.24
+0.24 - 0.32
+0.32 - 0.40
+0.40 - 0.90
+```
+
+---
+
+# Step 5: Select data points to send to Next Stump
+
+```text
+Salary        Credit        Approval        Bins Assignment          ||     S            Credit        Approval        Random
+
+<=50K         B             No              0    - 0.08              ||     >50K         N             Yes            0.501
+<=50K         G             Yes             0.08 - 0.16              ||     <=50K        G             Yes            0.10
+<=50K         G             Yes             0.16 - 0.24              ||     >50K         N             Yes            0.60
+>50K          B             No              0.24 - 0.32              ||     >50K         N             Yes            0.75
+>50K          G             Yes             0.32 - 0.40              ||     <=50K        G             Yes            0.24
+>50K          N             Yes             0.40 - 0.90              ||     >50K         B             No             0.32
+<=50K         N             No              0.90 - 0.58              ||     >50K         N             Yes            0.87
+```
+
+---
+
+# Step 6: These records will be sent to Next DT Stump
+
+```text
+S            Credit        Approval        Sample Weight
+
+>50K         N             Yes            1/6
+<=50K        G             Yes            1/6
+>50K         N             Yes            1/6
+>50K         N             Yes            1/6
+<=50K        G             Yes            1/6
+>50K         B             No             1/6
+>50K         N             Yes            1/6
+```
+
+```text
+Performance Stump  ⇒  0.65
+```
+
+```text
+f = α1(M1) + α2(M2)
+
+α1 = 0.896
+α2 = 0.65
+```
+
+---
+
+# Step 7: Final Prediction
+
+## Test Data
+
+```text
+(<=50K, G)
+```
+
+---
+
+## Predictions from Stumps
+
+```text
+Test data  →  [DTS1]  →  [DTS2]  →  [DTS3]  →  .....  →  [DTSN]
+
+                  ↓           ↓           ↓                 ↓
+
+                 Yes         No          Yes               No
+```
+
+---
+
+## Weights
+
+```text
+α1 = 0.896
+α2 = 0.650
+α3 = 0.24
+αn = -0.30
+```
+
+---
+
+## Final Equation
+
+```text
+= 0.896(Yes) + 0.650(No) + 0.24(Yes) - 0.30(No)
+
+= 1.136(Yes) + 0.350(No)
+```
+
+---
+
+# Final Output
+
+```text
+Performance of Yes = 1.136
+Performance of No  = 0.350
+
+O/P = Yes
+```
+
+---
+
+# Important Notes
+
+## Bagging
+- Random Forest
+
+## Boosting
+- AdaBoost
+- Gradient Boosting
+- XGBoost
+
+---
+
+# What is Stacking?
+
+- Stacking is another Ensemble Learning technique.
+- Multiple different models are combined.
+- Outputs of models are given to a final Meta Model.
+- Meta Model gives final prediction.
+
+Example:
+
+```text
+Model1 →\
+Model2 → → Meta Model → Final Output
+Model3 →/
+```
